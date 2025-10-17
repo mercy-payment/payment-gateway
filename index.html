@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Credit Card Payment Gateway</title>
+  <style>
+    body {
+      background-color: #e6f2ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 5px;
+      margin: 5px 0;
+    }
+    button {
+      background-color: blue;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <form onsubmit="return validateForm()">
+    <h2>Payment Gateway</h2>
+    <label>Card Holder Name:</label>
+    <input type="text" id="name" required><br>
+
+    <label>Card Number:</label>
+    <input type="number" id="card" required><br>
+
+    <label>Expiry Date:</label>
+    <input type="month" id="exp" required><br>
+
+    <label>CVV:</label>
+    <input type="password" id="cvv" required><br>
+
+    <label>Amount:</label>
+    <input type="number" id="amt" required><br>
+
+    <button type="submit">Pay Now</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let card = document.getElementById("card").value;
+      let cvv = document.getElementById("cvv").value;
+
+      if (card.length != 16) {
+        alert("❌ Invalid Card Number! Must be 16 digits.");
+        return false;
+      }
+      if (cvv.length != 3) {
+        alert("❌ Invalid CVV! Must be 3 digits.");
+        return false;
+      }
+      alert("✅ Payment Successful!");
+      return true;
+    }
+  </script>
+</body>
+</html>
